@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://happy-new-year-2027-tawny.vercel.app/sitemap.xml
