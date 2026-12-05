@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="kn">
 <head>
@@ -7,241 +6,337 @@
 <title>Happy New Year 2027 | Dore</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    color:#fff;
+    text-align:center;
+    background:linear-gradient(135deg,#090921,#241044,#071b36);
+    overflow-x:hidden;
 }
 
-body {
-    min-height: 100vh;
-    font-family: Arial, sans-serif;
-    color: #fff;
-    text-align: center;
-    background: linear-gradient(135deg, #090921, #241044, #071b36);
-    overflow-x: hidden;
+#fireworks{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:0;
 }
 
-#fireworks {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
+.page{
+    position:relative;
+    z-index:1;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
 }
 
-.page {
-    position: relative;
-    z-index: 1;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+.container{
+    width:94%;
+    max-width:900px;
+    margin:auto;
+    padding:25px 12px 35px;
+    flex:1;
 }
 
-.container {
-    width: 94%;
-    max-width: 900px;
-    margin: auto;
-    padding: 25px 12px 35px;
-    flex: 1;
+header{padding:22px 10px}
+
+header h1{
+    color:#ffd700;
+    font-size:clamp(28px,5vw,45px);
+    text-shadow:0 0 15px #ffae00;
+    margin-bottom:12px;
 }
 
-header {
-    padding: 22px 10px;
+header p{
+    color:#fff4c2;
+    font-size:19px;
+    line-height:1.8;
 }
 
-header h1 {
-    color: #ffd700;
-    font-size: clamp(28px, 5vw, 45px);
-    text-shadow: 0 0 15px #ffae00;
-    margin-bottom: 12px;
+.year{
+    font-size:clamp(75px,18vw,145px);
+    font-weight:bold;
+    color:#ffd700;
+    text-shadow:0 0 15px #ffb700,0 0 35px #ff7b00;
+    margin:15px 0;
 }
 
-header p {
-    color: #fff4c2;
-    font-size: 19px;
-    line-height: 1.8;
+.greeting{
+    color:#ffe9a6;
+    font-size:23px;
+    line-height:1.8;
+    margin:15px 0 25px;
 }
 
-.year {
-    font-size: clamp(75px, 18vw, 145px);
-    font-weight: bold;
-    color: #ffd700;
-    text-shadow: 0 0 15px #ffb700, 0 0 35px #ff7b00;
-    margin: 15px 0;
+.countdown-title{
+    color:#ffd700;
+    font-size:21px;
+    margin:20px 0 12px;
 }
 
-.greeting {
-    color: #ffe9a6;
-    font-size: 23px;
-    line-height: 1.8;
-    margin: 15px 0 25px;
+.countdown{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:30px;
 }
 
-.countdown-title {
-    color: #ffd700;
-    font-size: 21px;
-    margin: 20px 0 12px;
+.time-box{
+    min-width:75px;
+    padding:14px 10px;
+    border:1px solid #ffd700;
+    border-radius:12px;
+    background:rgba(255,255,255,.10);
+    box-shadow:0 0 12px rgba(255,215,0,.25);
 }
 
-.countdown {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 30px;
+.time-box strong{
+    display:block;
+    font-size:27px;
+    color:#ffd700;
 }
 
-.time-box {
-    min-width: 75px;
-    padding: 14px 10px;
-    border: 1px solid #ffd700;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.10);
-    box-shadow: 0 0 12px rgba(255,215,0,0.25);
+.time-box span{
+    display:block;
+    font-size:13px;
+    color:#fff;
+    margin-top:5px;
 }
 
-.time-box strong {
-    display: block;
-    font-size: 27px;
-    color: #ffd700;
+.section-title{
+    color:#ffd700;
+    font-size:24px;
+    margin:30px 0 18px;
 }
 
-.time-box span {
-    display: block;
-    font-size: 13px;
-    color: #fff;
-    margin-top: 5px;
+.website-links{
+    display:grid;
+    gap:15px;
+    max-width:600px;
+    margin:auto;
 }
 
-.section-title {
-    color: #ffd700;
-    font-size: 24px;
-    margin: 30px 0 18px;
+.website-links a{
+    display:block;
+    padding:17px 12px;
+    text-decoration:none;
+    color:#fff;
+    font-size:19px;
+    font-weight:bold;
+    border:2px solid #ffd700;
+    border-radius:14px;
+    background:linear-gradient(110deg,#174b39,#172c5b);
+    box-shadow:0 4px 15px rgba(0,0,0,.3);
+    transition:.3s;
 }
 
-.website-links {
-    display: grid;
-    gap: 15px;
-    max-width: 600px;
-    margin: auto;
+.website-links a:hover{
+    transform:translateY(-3px);
+    background:linear-gradient(110deg,#8b5a00,#174b39);
+    box-shadow:0 0 18px #ffd700;
 }
 
-.website-links a {
-    display: block;
-    padding: 17px 12px;
-    text-decoration: none;
-    color: #fff;
-    font-size: 19px;
-    font-weight: bold;
-    border: 2px solid #ffd700;
-    border-radius: 14px;
-    background: linear-gradient(110deg, #174b39, #172c5b);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    transition: 0.3s;
+/* GREETING FORM */
+
+.guestbook{
+    max-width:650px;
+    margin:35px auto;
+    padding:22px;
+    border:2px solid #ffd700;
+    border-radius:18px;
+    background:rgba(255,255,255,.09);
+    box-shadow:0 0 18px rgba(255,215,0,.15);
 }
 
-.website-links a:hover {
-    transform: translateY(-3px);
-    background: linear-gradient(110deg, #8b5a00, #174b39);
-    box-shadow: 0 0 18px #ffd700;
+.guestbook h2{
+    color:#ffd700;
+    font-size:25px;
+    margin-bottom:10px;
 }
 
-.share-area {
-    margin: 30px 0;
+.guestbook .intro{
+    color:#ffe9a6;
+    line-height:1.7;
+    margin-bottom:18px;
 }
 
-.share-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
+.guestbook input,
+.guestbook textarea{
+    display:block;
+    width:100%;
+    padding:13px;
+    margin:12px 0;
+    border:1px solid #d6b84a;
+    border-radius:10px;
+    background:#fff;
+    color:#222;
+    font-size:16px;
+    font-family:inherit;
 }
 
-.share-buttons a {
-    display: inline-block;
-    padding: 12px 20px;
-    border-radius: 25px;
-    text-decoration: none;
-    font-weight: bold;
-    color: white;
-    background: #167b43;
+.guestbook textarea{
+    min-height:110px;
+    resize:vertical;
 }
 
-.share-buttons a.facebook {
-    background: #1877f2;
+.send-btn{
+    width:100%;
+    padding:14px;
+    border:0;
+    border-radius:12px;
+    background:linear-gradient(90deg,#d99b00,#ffd700);
+    color:#241044;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
 }
 
-.share-buttons a.instagram {
-    background: #c13584;
+.send-btn:disabled{
+    opacity:.55;
+    cursor:not-allowed;
 }
 
-/* FULL WIDTH BOTTOM FOOTER */
-
-footer {
-    width: 100%;
-    min-height: 125px;
-    padding: 15px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    background: linear-gradient(90deg, #101c3b, #3b185e, #101c3b);
-    border-top: 3px solid #ffd700;
-    border-bottom: 5px solid #e31e24;
+#status{
+    min-height:25px;
+    margin-top:12px;
+    color:#ffe9a6;
+    line-height:1.6;
 }
 
-.footer-photo {
-    position: absolute;
-    left: 18px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 88px;
-    height: 88px;
-    border: 3px solid #ffd700;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #fff;
+#connectionStatus{
+    font-size:13px;
+    color:#b8ffd0;
+    margin-top:12px;
 }
 
-.footer-text {
-    color: #fff2bd;
-    line-height: 1.8;
-    padding: 0 105px;
+.greeting-list{
+    max-width:650px;
+    margin:25px auto;
+    text-align:left;
 }
 
-.footer-text strong {
-    display: block;
-    color: #ffd700;
-    font-size: 20px;
+.greeting-card{
+    padding:16px;
+    margin:12px 0;
+    border:1px solid #d8b94c;
+    border-radius:12px;
+    background:rgba(255,255,255,.10);
+    overflow-wrap:anywhere;
 }
 
-@media(max-width: 500px) {
-    footer {
-        min-height: 110px;
-        padding: 12px 8px;
+.greeting-card strong{
+    display:block;
+    color:#ffd700;
+    font-size:17px;
+    margin-bottom:8px;
+}
+
+.greeting-card p{
+    color:#fff;
+    line-height:1.7;
+    white-space:pre-wrap;
+}
+
+.greeting-card small{
+    display:block;
+    color:#d5c8ef;
+    margin-top:10px;
+    font-size:12px;
+}
+
+.empty-message{
+    text-align:center;
+    color:#ffe9a6;
+    padding:18px;
+}
+
+/* SHARE BUTTONS */
+
+.share-area{margin:30px 0}
+
+.share-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+}
+
+.share-buttons a{
+    display:inline-block;
+    padding:12px 20px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+    color:white;
+    background:#167b43;
+}
+
+.share-buttons a.facebook{background:#1877f2}
+.share-buttons a.instagram{background:#c13584}
+
+/* FOOTER */
+
+footer{
+    width:100%;
+    min-height:125px;
+    padding:15px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    background:linear-gradient(90deg,#101c3b,#3b185e,#101c3b);
+    border-top:3px solid #ffd700;
+    border-bottom:5px solid #e31e24;
+}
+
+.footer-photo{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    width:88px;
+    height:88px;
+    border:3px solid #ffd700;
+    border-radius:50%;
+    object-fit:cover;
+    background:#fff;
+}
+
+.footer-text{
+    color:#fff2bd;
+    line-height:1.8;
+    padding:0 105px;
+}
+
+.footer-text strong{
+    display:block;
+    color:#ffd700;
+    font-size:20px;
+}
+
+@media(max-width:500px){
+    footer{min-height:110px;padding:12px 8px}
+
+    .footer-photo{
+        width:65px;
+        height:65px;
+        left:10px;
     }
 
-    .footer-photo {
-        width: 65px;
-        height: 65px;
-        left: 10px;
+    .footer-text{
+        padding-left:82px;
+        padding-right:5px;
+        font-size:13px;
     }
 
-    .footer-text {
-        padding-left: 82px;
-        padding-right: 5px;
-        font-size: 13px;
-    }
-
-    .footer-text strong {
-        font-size: 16px;
-    }
-
-    .time-box {
-        min-width: 65px;
-    }
+    .footer-text strong{font-size:16px}
+    .time-box{min-width:65px}
+    .guestbook{padding:15px}
 }
 </style>
 </head>
@@ -273,17 +368,14 @@ footer {
         <strong id="days">00</strong>
         <span>ದಿನಗಳು</span>
     </div>
-
     <div class="time-box">
         <strong id="hours">00</strong>
         <span>ಗಂಟೆಗಳು</span>
     </div>
-
     <div class="time-box">
         <strong id="minutes">00</strong>
         <span>ನಿಮಿಷಗಳು</span>
     </div>
-
     <div class="time-box">
         <strong id="seconds">00</strong>
         <span>ಸೆಕೆಂಡುಗಳು</span>
@@ -311,10 +403,57 @@ footer {
 
 </div>
 
+<!-- REAL TIME GREETINGS -->
+
+<section class="guestbook">
+
+    <h2>💌 ನಿಮ್ಮ ಹೊಸ ವರ್ಷದ ಶುಭಾಶಯ ಕಳುಹಿಸಿ</h2>
+
+    <p class="intro">
+        ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಶುಭಾಶಯವನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ.<br>
+        ಎಲ್ಲರ ಶುಭಾಶಯಗಳು ಇಲ್ಲಿ ತಕ್ಷಣ ಕಾಣಿಸುತ್ತವೆ.
+    </p>
+
+    <form id="greetingForm">
+
+        <input
+            type="text"
+            id="guestName"
+            placeholder="ನಿಮ್ಮ ಹೆಸರು ಅಥವಾ ಅಡ್ಡಹೆಸರು"
+            maxlength="30"
+            required
+        >
+
+        <textarea
+            id="guestMessage"
+            placeholder="ನಿಮ್ಮ ಶುಭಾಶಯವನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ..."
+            maxlength="500"
+            required
+        ></textarea>
+
+        <button class="send-btn" id="sendBtn" type="submit" disabled>
+            🎉 ಶುಭಾಶಯ ಕಳುಹಿಸಿ
+        </button>
+
+    </form>
+
+    <div id="status" role="status"></div>
+    <div id="connectionStatus">Firebase ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ...</div>
+
+</section>
+
+<h2 class="section-title">🌟 ಎಲ್ಲರ ಶುಭಾಶಯಗಳು 🌟</h2>
+
+<div id="greetingList" class="greeting-list">
+    <div class="empty-message">ಶುಭಾಶಯಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...</div>
+</div>
+
 <div class="share-area">
+
     <h2 class="section-title">🎁 ಶುಭಾಶಯಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ</h2>
 
     <div class="share-buttons">
+
         <a href="https://api.whatsapp.com/send?text=Happy%20New%20Year%202027!"
            target="_blank" rel="noopener noreferrer">
            WhatsApp
@@ -331,6 +470,7 @@ footer {
            target="_blank" rel="noopener noreferrer">
            Instagram
         </a>
+
     </div>
 </div>
 
@@ -338,7 +478,6 @@ footer {
 
 <footer>
 
-    <!-- ನಿಮ್ಮ ಫೋಟೋವನ್ನು ನಂತರ my-photo.jpg ಎಂದು ಸೇರಿಸಿ -->
     <img class="footer-photo"
          src="my-photo.jpg"
          alt="ನಿಮ್ಮ ಫೋಟೋ"
@@ -353,10 +492,206 @@ footer {
 
 </div>
 
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    query,
+    orderBy,
+    limit,
+    onSnapshot,
+    serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {
+    getAuth,
+    signInAnonymously
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDAbz1S4fHhvfkIZUoNVeWkaOvhMZnBlkg",
+    authDomain: "happy-new-year-2027.firebaseapp.com",
+    projectId: "happy-new-year-2027",
+    storageBucket: "happy-new-year-2027.firebasestorage.app",
+    messagingSenderId: "213798083518",
+    appId: "1:213798083518:web:ecb98e8d2cf1c3c5f477ef"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const form = document.getElementById("greetingForm");
+const nameInput = document.getElementById("guestName");
+const messageInput = document.getElementById("guestMessage");
+const sendBtn = document.getElementById("sendBtn");
+const statusBox = document.getElementById("status");
+const connectionStatus = document.getElementById("connectionStatus");
+const greetingList = document.getElementById("greetingList");
+
+let currentUser = null;
+let unsubscribeGreetings = null;
+
+// ANONYMOUS AUTHENTICATION
+
+async function startFirebase() {
+    try {
+        await signInAnonymously(auth);
+    } catch (error) {
+        console.error(error);
+        connectionStatus.textContent =
+            "Firebase Login ವಿಫಲವಾಗಿದೆ. Anonymous Authentication Enable ಆಗಿದೆಯೇ ಪರಿಶೀಲಿಸಿ.";
+    }
+}
+
+auth.onAuthStateChanged(user => {
+    if (user) {
+        currentUser = user;
+        sendBtn.disabled = false;
+        connectionStatus.textContent = "🟢 ಸರ್ವರ್ ಸಂಪರ್ಕವಾಗಿದೆ";
+
+        listenToGreetings();
+    } else {
+        currentUser = null;
+        sendBtn.disabled = true;
+        connectionStatus.textContent = "ಸರ್ವರ್ ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ...";
+    }
+});
+
+startFirebase();
+
+// SEND GREETING
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!currentUser) {
+        statusBox.textContent = "ಸರ್ವರ್ ಸಂಪರ್ಕಕ್ಕಾಗಿ ಕಾಯಿರಿ.";
+        return;
+    }
+
+    const name = nameInput.value.trim();
+    const message = messageInput.value.trim();
+
+    if (!name || !message) {
+        statusBox.textContent = "ಹೆಸರು ಮತ್ತು ಶುಭಾಶಯ ಎರಡನ್ನೂ ಬರೆಯಿರಿ.";
+        return;
+    }
+
+    if (name.length > 30 || message.length > 500) {
+        statusBox.textContent = "ಸಂದೇಶದ ಅಕ್ಷರ ಮಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.";
+        return;
+    }
+
+    sendBtn.disabled = true;
+    statusBox.textContent = "ಶುಭಾಶಯ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...";
+
+    try {
+        await addDoc(collection(db, "greetings"), {
+            name: name,
+            message: message,
+            uid: currentUser.uid,
+            createdAt: serverTimestamp()
+        });
+
+        form.reset();
+        statusBox.textContent = "🎉 ನಿಮ್ಮ ಶುಭಾಶಯ ಯಶಸ್ವಿಯಾಗಿ ಸರ್ವರ್‌ಗೆ ತಲುಪಿದೆ!";
+    } catch (error) {
+        console.error(error);
+        statusBox.textContent =
+            "ಶುಭಾಶಯ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. Firebase Rules ಪರಿಶೀಲಿಸಿ.";
+    } finally {
+        sendBtn.disabled = false;
+    }
+});
+
+// REAL TIME LISTENER
+
+function listenToGreetings() {
+
+    const greetingsQuery = query(
+        collection(db, "greetings"),
+        orderBy("createdAt", "desc"),
+        limit(50)
+    );
+
+    if (unsubscribeGreetings) {
+        unsubscribeGreetings();
+    }
+
+    unsubscribeGreetings = onSnapshot(
+        greetingsQuery,
+        snapshot => {
+
+            greetingList.replaceChildren();
+
+            if (snapshot.empty) {
+                const empty = document.createElement("div");
+                empty.className = "empty-message";
+                empty.textContent =
+                    "ಇನ್ನೂ ಶುಭಾಶಯಗಳು ಬಂದಿಲ್ಲ. ಮೊದಲ ಶುಭಾಶಯ ನೀವೇ ಕಳುಹಿಸಿ! 🌺";
+                greetingList.appendChild(empty);
+                return;
+            }
+
+            snapshot.forEach(docSnap => {
+
+                const data = docSnap.data();
+
+                const card = document.createElement("div");
+                card.className = "greeting-card";
+
+                const name = document.createElement("strong");
+                name.textContent = "🌺 " + data.name;
+
+                const message = document.createElement("p");
+                message.textContent = data.message;
+
+                const date = document.createElement("small");
+
+                if (data.createdAt) {
+                    date.textContent =
+                        data.createdAt.toDate().toLocaleString("kn-IN");
+                } else {
+                    date.textContent = "ಈಗಷ್ಟೇ";
+                }
+
+                card.appendChild(name);
+                card.appendChild(message);
+                card.appendChild(date);
+
+                greetingList.appendChild(card);
+            });
+
+            connectionStatus.textContent =
+                "🟢 Live Sync ಸಕ್ರಿಯವಾಗಿದೆ";
+        },
+        error => {
+            console.error(error);
+            connectionStatus.textContent =
+                "ಶುಭಾಶಯಗಳನ್ನು ಪಡೆಯಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. Firestore Rules ಪರಿಶೀಲಿಸಿ.";
+        }
+    );
+}
+
+</script>
+
 <script>
+
 // NEW YEAR COUNTDOWN
+
 function updateCountdown() {
-    const target = new Date("January 1, 2027 00:00:00").getTime();
+
+    const target =
+        new Date("January 1, 2027 00:00:00").getTime();
+
     const now = new Date().getTime();
     const difference = target - now;
 
@@ -366,10 +701,17 @@ function updateCountdown() {
         return;
     }
 
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((difference / (1000 * 60)) % 60);
-    const seconds = Math.floor((difference / 1000) % 60);
+    const days =
+        Math.floor(difference / (1000 * 60 * 60 * 24));
+
+    const hours =
+        Math.floor((difference / (1000 * 60 * 60)) % 24);
+
+    const minutes =
+        Math.floor((difference / (1000 * 60)) % 60);
+
+    const seconds =
+        Math.floor((difference / 1000) % 60);
 
     document.getElementById("days").textContent = days;
     document.getElementById("hours").textContent = hours;
@@ -382,6 +724,7 @@ setInterval(updateCountdown, 1000);
 
 
 // FIREWORKS ANIMATION
+
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
 
@@ -397,33 +740,41 @@ window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
 function createFirework() {
+
     const x = Math.random() * width;
     const y = Math.random() * height * 0.65;
-    const colors = ["#ffd700", "#ff4d6d", "#00ffff",
-                    "#ffffff", "#ff9900", "#b56cff"];
 
-    const color = colors[Math.floor(Math.random() * colors.length)];
+    const colors = [
+        "#ffd700","#ff4d6d","#00ffff",
+        "#ffffff","#ff9900","#b56cff"
+    ];
+
+    const color =
+        colors[Math.floor(Math.random() * colors.length)];
 
     for (let i = 0; i < 45; i++) {
+
         const angle = Math.random() * Math.PI * 2;
         const speed = Math.random() * 4 + 1;
 
         particles.push({
-            x: x,
-            y: y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            color: color,
-            size: Math.random() * 2 + 1
+            x:x,
+            y:y,
+            vx:Math.cos(angle) * speed,
+            vy:Math.sin(angle) * speed,
+            alpha:1,
+            color:color,
+            size:Math.random() * 2 + 1
         });
     }
 }
 
 function animateFireworks() {
+
     ctx.clearRect(0, 0, width, height);
 
     particles.forEach((p, index) => {
+
         p.x += p.vx;
         p.y += p.vy;
         p.vy += 0.025;
@@ -431,6 +782,7 @@ function animateFireworks() {
 
         ctx.globalAlpha = Math.max(0, p.alpha);
         ctx.fillStyle = p.color;
+
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
